@@ -18,5 +18,24 @@
   ],
   "count": 3,
   "total": 250,
-  "average": 83.33333333333333
+  "average": 83.33333333333333,
+  "max": 100,
+  "min": 60,
+  "top3": [
+    {
+      "name": "天一",
+      "score": 100,
+      "row_score": "100"
+    },
+    {
+      "name": "田二",
+      "score": 90,
+      "row_score": "90"
+    },
+    {
+      "name": "王五",
+      "score": 60,
+      "row_score": "60"
+    }
+  ]
 }
