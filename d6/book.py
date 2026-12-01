@@ -15,6 +15,8 @@ def write_csv(path,s):
 
 def sorted_top10(path):
     paths=Path(path)
+    if not os.path.exists(paths):
+        return print("还没有记录，先记一笔")
     with open(paths,"r",newline="",encoding="utf-8") as f:
         reader=csv.DictReader(f)
         rows=[]
@@ -31,9 +33,14 @@ def sorted_top10(path):
         
         m=sorted(rows,key=lambda x:x["time"],reverse=True)[:10]
     for i in range(0,len(m)):
-        print(m[i])
+        for k,v in m[i].items():
+            print(f"{k}, {v}")
+        print("")
 def count_book(path):
     paths=Path(path)
+    if not os.path.exists(paths):
+        return print("还没有记录，先记一笔")
+
     count_income=0
     count_expenditure=0
     with open(paths,"r",newline="",encoding="utf-8") as f:
@@ -54,6 +61,7 @@ def count_book(path):
         print(f"亏损:{surplus}")
 
 def delete_record(path,target_id):
+    ans=None
     tmp=path+".tmp"
     with open(path,newline="",encoding="utf-8") as fin,\
          open(tmp,'w',newline="",encoding='utf-8') as fout:
@@ -62,9 +70,13 @@ def delete_record(path,target_id):
              writer.writeheader()
              for row in reader:
                  if int(row["id"])==int(target_id):
+                     ans=True
                      continue
                  writer.writerow(row)
-    os.replace(tmp,path)
+    if ans is True:
+        os.replace(tmp,path)
+    else:
+        print("找不到ID："+str(target_id))
 
 def main():
     su='5'
@@ -89,13 +101,19 @@ def main():
             write_csv(name,s)
         if su=='2':
             sorted_top10(name)
-        if su=='3':
+        elif su=='3':
             count_book(name)
-        if su=='4':
-            target_id=int(input("请输入需要删除的id"))
-            delete_record(name,target_id)
-        if su=='0':
+        elif su=='4':
+            target_id=input("请输入需要删除的id")
+            try:
+                del_id=int(target_id)
+            except ValueError:
+                print("输入错误，请输入数字")
+            delete_record(name,del_id)
+        elif su=='0':
             break
 
+        else:
+            print("没有这个选项"+su)
 if __name__=="__main__":
     main()
