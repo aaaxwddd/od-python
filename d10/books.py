@@ -16,14 +16,14 @@ class Book:
             reader=csv.DictReader(f,restkey="__extra__",restval=None)
             if reader.fieldnames is None:
                 return
-            if len(reader.filednames) !=5:
+            if len(reader.fieldnames) !=5:
                 print("表头列数不对")
                 return
             for row in reader:
                 try:
                     if "__extra__" in row:       continue
                     if None in row.values():  continue
-                    if int(row['income'])<0 or int(row['expenditure'])<0 or int(row['id'])<0 or len((row['time'])!=8):continue
+                    if int(row['income'])<0 or int(row['expenditure'])<0 or int(row['id'])<0 or len(row['time'])!=8:continue
                 except (TypeError,ValueError):
                     continue
                 self.rows.append({
@@ -172,6 +172,7 @@ class Book:
 
 def main():
     book=Book("out.csv")
+    book.load()
     while True:
         choice=input("1 记一笔  2 看列表  3 看统计  4 删除  0 退出：").strip()
         if choice =="1":
