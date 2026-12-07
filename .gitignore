@@ -1,3 +1,5 @@
 __pycache__/
 .venv/
 一点学习内容
+*.log
+p0/p0_test
