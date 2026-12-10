@@ -7,4 +7,6 @@ class Task(Base):
     title=Column(String,nullable=False)
     done=Column(Boolean,default=False)
     created_at=Column(DateTime,default=datetime.now)
-    
+
+    def __repr__(self):
+        return f"<Task id={self.id} title={self.title!r} done={self.done}>"

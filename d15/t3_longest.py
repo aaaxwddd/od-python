@@ -1,7 +1,7 @@
 def longest(nums):
     res=set(nums)
     if not nums:return 0
-    maxlongest=1
+    maxlongest=0
     for i in res:
         if i-1 not in res:
             current_num=i
